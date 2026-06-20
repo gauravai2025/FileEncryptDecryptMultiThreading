@@ -1,9 +1,8 @@
 #ifndef CRYPTION_HPP
 #define CRYPTION_HPP
 
-#include<iostream>
-#include<string>
+#include "../processes/Task.hpp"
 
-int executeCryption(const std::string taskData);
+int executeCryption(Task& task);
 
 #endif

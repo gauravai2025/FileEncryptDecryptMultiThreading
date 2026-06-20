@@ -1,43 +1,37 @@
 #ifndef PROCESS_MANAGEMENT_HPP
 #define PROCESS_MANAGEMENT_HPP
 
-#include<memory>
-#include<queue>
-#include "Task.hpp"
-#include<semaphore.h>
-#include<atomic>
+#include <memory>
+#include <queue>
 #include <mutex>
+#include <condition_variable>
+#include <thread>
+#include <vector>
 
+#include "Task.hpp"
 
-class ProcessManagement{
-    sem_t* itemSemaphore;
-    sem_t* emptySlotsSemaphore;
-    public:
-    // defining constructor
-    ProcessManagement();
-     // defining destructor
-    ~ProcessManagement(); // free shared memory
-    bool submitToQueue(std::unique_ptr<Task>task);
+class ProcessManagement
+{
+public:
+    ProcessManagement(size_t numThreads = 4);
+    ~ProcessManagement();
+
+    bool submitToQueue(std::unique_ptr<Task> task);
+
+private:
     void executeTasks();
 
-    private:
-    // std::queue<std::unique_ptr<Task>>taskQueue; // for single process/ sequential execution
-    struct SharedMemory{
-    std::atomic<int>size; // at a time one process can access size variable in shared memory
-    char tasks[1000][256];// task will store 1000 files at a time and with each file can have 256 characters
-   // 1 character size=1 byte
-   int front;
-   int rear;
+    std::queue<std::unique_ptr<Task>> taskQueue;
 
-   void printSharedMemory(){
-    std::cout<<size<<std::endl;
-   }
-};
+    std::mutex queueLock;
+    std::condition_variable notEmpty;
+    std::condition_variable notFull;
 
- SharedMemory* SharedMem;
-    int shFd;
-    const char* SHM_NAME= "/my_queue";
-    std::mutex queueLock; 
+    std::vector<std::thread> workers;
+
+    bool stop;
+
+    static constexpr int MAX_QUEUE_SIZE = 1000;
 };
 
 #endif
