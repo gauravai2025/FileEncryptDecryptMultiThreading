@@ -1,8 +1,7 @@
 # File EncryptDecrypt
 
-A C++ project that demonstrates **parallel file encryption and decryption** using two different approaches:
+A C++ project that demonstrates **parallel file encryption and decryption** using approache:
 
-- **Multiprocessing (Child Processes)**
 - **Multithreading with Shared Memory**
 
 The project is designed to explore how parallelism can improve the performance of cryptographic operations while handling multiple files efficiently.
@@ -12,40 +11,16 @@ The project is designed to explore how parallelism can improve the performance o
 ## Features
 
 - Encrypt and decrypt multiple files.
-- Parallel execution for improved performance.
 - Queue-based task management.
-- Two independent implementations:
-  - Process-based parallelism using `fork()`.
+- Implementation
   - Thread-based parallelism using POSIX threads.
 - Shared memory and semaphore synchronization (multithreading branch).
 
 ---
 
-## Branches
+### . `add/multithreading`
 
-### 1. `add/childProcessing`
-
-This branch implements parallel encryption and decryption using **child processes**.
-
-#### Key Features
-
-- Process creation using `fork()`
-- Independent task execution by child processes
-- Queue-based task scheduling
-- Concurrent processing of multiple files
-
-#### Technologies Used
-
-- C++
-- POSIX Process APIs
-- `fork()`
-- Process Management
-
----
-
-### 2. `add/multithreading`
-
-This branch implements parallel encryption and decryption using **multithreading** and **shared memory**.
+This implements parallel encryption and decryption using **multithreading** and **shared memory**.
 
 #### Key Features
 
@@ -86,7 +61,6 @@ Before running the project, ensure you have:
 - GCC/G++ (C++17 or later)
 - Make
 - Python 3
-- Linux/WSL environment (required for POSIX APIs)
 
 Verify installation:
 
@@ -179,8 +153,6 @@ Enter operation:
 ENCRYPT
 ```
 
-The application will process the files using the selected parallelization technique.
-
 ---
 
 ## Example Workflow
@@ -212,12 +184,9 @@ ENCRYPT
 
 This project demonstrates:
 
-- Parallel programming in C++
-- Process management using `fork()`
 - Multithreading using POSIX threads
 - Shared memory communication
 - Semaphore synchronization
-- Task scheduling and execution
 - File handling and encryption workflows
 
 ---
